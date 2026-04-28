@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Video Editor</title>
+
+<style>
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#eef4ff,#ffffff);
+    color:#222;
+}
+
+/* NAVBAR */
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+nav h2{
+    color:#2563eb;
+    font-size:28px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#2563eb;
+}
+
+/* HERO */
+header{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background:linear-gradient(135deg,#dbeafe,#ffffff,#fde2e4);
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:15px;
+}
+
+.hero span{
+    color:#2563eb;
+}
+
+.hero p{
+    font-size:20px;
+    color:#555;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#2563eb;
+    color:#fff;
+    text-decoration:none;
+    border-radius:40px;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(37,99,235,0.3);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    background:#1d4ed8;
+}
+
+/* SECTION */
+section{
+    padding:90px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    color:#2563eb;
+    margin-bottom:50px;
+    position:relative;
+}
+
+.title::after{
+    content:'';
+    width:80px;
+    height:4px;
+    background:#2563eb;
+    display:block;
+    margin:12px auto;
+    border-radius:10px;
+}
+
+/* PROFILE */
+.profile{
+    text-align:center;
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+.profile img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:6px solid #dbeafe;
+}
+
+.profile h3{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.profile p{
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+.profile a{
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:bold;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 30px rgba(37,99,235,0.15);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#2563eb;
+}
+
+.card p{
+    color:#555;
+    line-height:1.6;
+}
+
+/* FOOTER */
+footer{
+    background:#e5e7eb;
+    text-align:center;
+    padding:30px;
+    color:#555;
+    margin-top:50px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:42px;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    gap:15px;
+}
+
+.title{
+    font-size:30px;
+}
+
+.profile{
+    padding:25px;
+}
+/* CSS TAMBAHAN */
+
+.scroll-wrapper{
+display:flex;
+gap:25px;
+overflow-x:auto;
+padding:15px;
+scroll-snap-type:x mandatory;
+}
+
+.scroll-wrapper::-webkit-scrollbar{
+height:10px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb{
+background:#2563eb;
+border-radius:20px;
+}
+
+.cert-card{
+min-width:300px;
+background:#fff;
+border-radius:20px;
+padding:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+scroll-snap-align:start;
+transition:0.3s;
+flex-shrink:0;
+}
+
+.cert-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 30px rgba(37,99,235,0.15);
+}
+
+.cert-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.cert-card h3{
+text-align:center;
+color:#2563eb;
+font-size:20px;
+}
+
+}
+/* CERTIFICATE PREMIUM SECTION */
+
+#sertifikat{
+padding:100px 8%;
+background:linear-gradient(135deg,#eff6ff,#ffffff,#dbeafe);
+overflow:hidden;
+}
+
+.title{
+text-align:center;
+font-size:48px;
+font-weight:bold;
+margin-bottom:60px;
+color:#111827;
+letter-spacing:1px;
+}
+
+.certificate-slider{
+display:flex;
+gap:30px;
+overflow-x:auto;
+padding:20px;
+scroll-snap-type:x mandatory;
+scroll-behavior:smooth;
+}
+
+.certificate-slider::-webkit-scrollbar{
+height:12px;
+}
+
+.certificate-slider::-webkit-scrollbar-track{
+background:#dbeafe;
+border-radius:20px;
+}
+
+.certificate-slider::-webkit-scrollbar-thumb{
+background:linear-gradient(90deg,#2563eb,#60a5fa);
+border-radius:20px;
+}
+
+.certificate-item{
+position:relative;
+min-width:380px;
+height:260px;
+border-radius:25px;
+overflow:hidden;
+flex-shrink:0;
+scroll-snap-align:center;
+cursor:pointer;
+box-shadow:0 20px 40px rgba(0,0,0,0.12);
+transition:0.4s ease;
+}
+
+.certificate-item:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 30px 50px rgba(37,99,235,0.25);
+}
+
+.certificate-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+.certificate-item:hover img{
+transform:scale(1.08);
+filter:brightness(0.65);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:25px;
+background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
+color:#fff;
+transform:translateY(20px);
+opacity:0;
+transition:0.4s;
+}
+
+.certificate-item:hover .overlay{
+transform:translateY(0);
+opacity:1;
+}
+
+.overlay h3{
+font-size:28px;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+.overlay p{
+font-size:15px;
+opacity:0.9;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.certificate-item{
+min-width:300px;
+height:220px;
+}
+
+.title{
+font-size:34px;
+}
+
+.overlay h3{
+font-size:22px;
+}
+
+}
+/* KHUSUS SERTIFIKAT MTCNA */
+
+.certificate-item.mtcna img{
+object-fit:cover;
+transition:0.4s;
+}
+
+/* Saat hover berubah portrait penuh */
+
+.certificate-item.mtcna:hover img{
+object-fit:contain;
+background:#ffffff;
+padding:10px;
+transform:scale(1.03);
+}
+/* PROFILE PREMIUM */
+
+#profil{
+padding:110px 8%;
+background:linear-gradient(135deg,#ffffff,#eff6ff,#dbeafe);
+}
+
+.profile-box{
+display:grid;
+grid-template-columns:380px 1fr;
+gap:50px;
+align-items:center;
+background:#ffffff;
+padding:45px;
+border-radius:30px;
+box-shadow:0 25px 50px rgba(0,0,0,0.08);
+}
+
+.profile-left{
+position:relative;
+text-align:center;
+}
+
+.profile-left img{
+width:320px;
+height:420px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 20px 35px rgba(37,99,235,0.20);
+transition:0.4s;
+}
+
+.profile-left img:hover{
+transform:scale(1.03);
+}
+
+.status-badge{
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+background:#22c55e;
+color:#fff;
+padding:10px 18px;
+border-radius:50px;
+font-size:14px;
+font-weight:bold;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.profile-right h1{
+font-size:52px;
+line-height:1.2;
+margin-bottom:20px;
+color:#111827;
+}
+
+.profile-right h1 span{
+color:#2563eb;
+}
+
+.bio{
+font-size:18px;
+line-height:1.8;
+color:#555;
+margin-bottom:30px;
+max-width:700px;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-bottom:35px;
+}
+
+.info-card{
+background:#f8fbff;
+padding:22px;
+border-radius:18px;
+border:1px solid #dbeafe;
+transition:0.3s;
+}
+
+.info-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 25px rgba(37,99,235,0.10);
+}
+
+.info-card h4{
+font-size:15px;
+color:#2563eb;
+margin-bottom:8px;
+}
+
+.info-card p{
+font-size:17px;
+font-weight:600;
+color:#111827;
+}
+
+.profile-btn{
+display:inline-block;
+padding:16px 34px;
+background:linear-gradient(90deg,#2563eb,#3b82f6);
+color:#fff;
+text-decoration:none;
+border-radius:50px;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 15px 25px rgba(37,99,235,0.25);
+}
+
+.profile-btn:hover{
+transform:translateY(-5px);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.profile-box{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.profile-left img{
+width:260px;
+height:330px;
+}
+
+.profile-right h1{
+font-size:38px;
+}
+
+.info-grid{
+grid-template-columns:1fr;
+}
+
+.bio{
+margin:auto;
+margin-bottom:30px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Porto</h2>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#profil">Profil</a></li>
+<li><a href="#sertifikat">Sertifikat</a></li>
+<!-- TAMBAHKAN MENU NAVBAR -->
+<li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li>
+</ul>
+</nav>
+
+<header id="home">
+<div class="hero">
+<h1>Creative <span>Video Editor</span></h1>
+<p>Mengubah footage biasa menjadi karya luar biasa.</p>
+<a href="#profil" class="btn">Lihat Portofolio</a>
+</div>
+</header>
+
+<section id="profil">
+<h2 class="title">About Me</h2>
+
+<div class="profile-box">
+
+<div class="profile-left">
+<img src="foto/1739140817709.jpg">
+<div class="status-badge">Available For Work</div>
+</div>
+
+<div class="profile-right">
+
+<h1>Ikmal <span>Hilmi</span></h1>
+
+<p class="bio">
+Creative Video Editor yang fokus pada cinematic editing, short content viral,
+branding visual, dan storytelling modern. Senang membuat karya visual
+yang menarik perhatian dan meningkatkan value sebuah brand.
+</p>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h4>Born</h4>
+<p>24 September 2005</p>
+</div>
+
+<div class="info-card">
+<h4>Location</h4>
+<p>Kediri, Indonesia</p>
+</div>
+
+<div class="info-card">
+<h4>Specialist</h4>
+<p>Video Editing</p>
+</div>
+
+<div class="info-card">
+<h4>Experience</h4>
+<p>Content Creator</p>
+</div>
+
+</div>
+
+<a href="https://linkedin.com/in/ikmalhilmi" target="_blank" class="profile-btn">
+LinkedIn Profile
+</a>
+
+</div>
+
+</div>
+</section>
+<section>
+<h2 class="title">Layanan</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Short Video Editing</h3>
+<p>Konten TikTok, Reels, Shorts dengan gaya menarik.</p>
+</div>
+
+<div class="card">
+<h3>YouTube Editing</h3>
+<p>Video panjang dengan cut rapi dan engaging.</p>
+</div>
+
+<div class="card">
+<h3>Color Grading</h3>
+<p>Tampilan cinematic premium dan profesional.</p>
+</div>
+
+</div>
+</section>
+
+<section id="sertifikat">
+<h2 class="title">My Certificates</h2>
+
+<div class="certificate-slider">
+
+<div class="certificate-item">
+<img src="foto/24_Muhammad Ikmal HIlmi_page-0001.jpg">
+<div class="overlay">
+<h3>K3</h3>
+<p>Work Safety Certification</p>
+</div>
+</div>
+
+<div class="certificate-item mtcna">
+<img src="foto/doc_page-0001.jpg">
+<div class="overlay">
+<h3>MTCNA</h3>
+<p>Networking Certification</p>
+</div>
+</div>
+
+<div class="certificate-item">
+<img src="foto/D10420248_final_page-0001.jpg">
+<div class="overlay">
+<h3>PKL KOMINFO</h3>
+<p>Internship Program</p>
+</div>
+</div>
+
+<div class="certificate-item">
+<img src="foto/E41241222_Muhammad Ikmal Hilmi_page-0001.jpg">
+<div class="overlay">
+<h3>UI/UX</h3>
+<p>Design Learning Program</p>
+</div>
+</div>
+
+<div class="certificate-item">
+<img src="foto/100.png">
+<div class="overlay">
+<h3>LKMM-PraTD</h3>
+<p>Campus Activity</p>
+</div>
+</div>
+
+<div class="certificate-item">
+<img src="foto/">
+<div class="overlay">
+<h3>Bootcamp Committe</h3>
+<p>Campus Activity</p>
+</div>
+</div>
+
+
+</div>
+</section>
+<!-- TAMBAHKAN SETELAH SECTION SERVICES -->
+
+<section id="experience">
+<h2 class="title">Experience & Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="foto/website-project.jpg" style="width:100%; border-radius:15px; margin-bottom:15px;">
+<h3>Website Development</h3>
+<p>Developed responsive and modern websites for personal branding, portfolio, and digital business needs.</p>
+</div>
+
+<div class="card">
+<img src="foto/podcast-project.jpg" style="width:100%; border-radius:15px; margin-bottom:15px;">
+<h3>Podcast Video Production</h3>
+<p>Edited podcast videos with professional cuts, transitions, subtitles, and engaging social media highlights.</p>
+</div>
+
+<div class="card">
+<img src="foto/freelance-editing.jpg" style="width:100%; border-radius:15px; margin-bottom:15px;">
+<h3>Freelance Editing</h3>
+<p>Handled short-form content for clients including TikTok, Instagram Reels, and YouTube Shorts.</p>
+</div>
+
+</div>
+</section>
+<!-- TAMBAHKAN SETELAH SECTION SERVICES -->
+<!-- TAMBAHKAN SETELAH SECTION EXPERIENCE -->
+
+<section id="education">
+<h2 class="title">Education</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="foto/sd.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+<h3>SD Plus Rahmat Kediri</h3>
+<p>Elementary School Education</p>
+</div>
+
+<div class="card">
+<img src="foto/smp1.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+<h3>SMP Negeri 1 Kota Kediri</h3>
+<p>Junior High School Education</p>
+</div>
+
+<div class="card">
+<img src="foto/smk1.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+<h3>SMK Negeri 1 Kota Kediri</h3>
+<p>Computer & Network Engineering (TKJ)</p>
+</div>
+
+<div class="card">
+<img src="foto/polije.jpg" style="width:100%; height:220px; object-fit:cover; border-radius:15px; margin-bottom:15px;">
+<h3>Politeknik Negeri Jember</h3>
+<p>Bachelor Applied Degree - Informatics Engineering</p>
+</div>
+
+</div>
+</section>
+<footer>
+© 2026 Ikmal Portfolio | Video Editor
+</footer>
+
+</body>
+</html>
